@@ -46,6 +46,12 @@ namespace BannerlordLobbyResilience.Client
             Debug.Print("[LobbyResilience] Client resilience module loaded.");
         }
 
+        protected override void OnApplicationTick(float dt)
+        {
+            base.OnApplicationTick(dt);
+            ClientSessionGuard.Tick();
+        }
+
         private static void PatchTypesSafely(Harmony harmony)
         {
             foreach (Type patchType in PatchTypes)

@@ -238,6 +238,36 @@ namespace BannerlordLobbyResilience.Client
             LobbyClientStateSetter.Invoke(lobbyClient, new object[] { state });
         }
 
+        public static void SyncDisconnectedLobbyState(LobbyClient lobbyClient)
+        {
+            if (!WasLobbyDisconnectedDuringSession)
+            {
+                return;
+            }
+
+            if (lobbyClient != null && lobbyClient.CurrentState != LobbyClient.State.Idle)
+            {
+                TrySetLobbyClientState(lobbyClient, LobbyClient.State.Idle);
+            }
+
+            Game.Current?.GameStateManager?.LastOrDefault<LobbyState>()?.SetConnectionState(false);
+        }
+
+        public static void Tick()
+        {
+            if (!IsSessionTerminationAuthorized || IsApplicationDestroying)
+            {
+                return;
+            }
+
+            GameStateManager gameStateManager = Game.Current?.GameStateManager;
+            if (gameStateManager != null && IsProtectedLobbyGameState(gameStateManager.ActiveState))
+            {
+                SyncDisconnectedLobbyState(NetworkMain.GameClient);
+                gameStateManager.PopState();
+            }
+        }
+
         public static bool TrySendClientMessage(GameNetworkMessage message)
         {
             if (message == null || !CanSendClientMessage)

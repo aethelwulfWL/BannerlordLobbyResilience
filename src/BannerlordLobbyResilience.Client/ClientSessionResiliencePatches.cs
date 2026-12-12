@@ -263,7 +263,7 @@ namespace BannerlordLobbyResilience.Client
                 return true;
             }
 
-            ClientSessionGuard.TrySetLobbyClientState(__instance, LobbyClient.State.Idle);
+            ClientSessionGuard.SyncDisconnectedLobbyState(__instance);
             ClientSessionGuard.EndLiveMissionOrPopLobbyState();
             Debug.Print("[LobbyResilience] Completed local client exit after TaleWorlds lobby disconnect.");
             return false;
@@ -287,7 +287,7 @@ namespace BannerlordLobbyResilience.Client
                 return true;
             }
 
-            ClientSessionGuard.TrySetLobbyClientState(__instance, LobbyClient.State.Idle);
+            ClientSessionGuard.SyncDisconnectedLobbyState(__instance);
             ClientSessionGuard.EndLiveMissionOrPopLobbyState();
             Debug.Print("[LobbyResilience] Completed local custom game end after TaleWorlds lobby disconnect.");
             return false;
@@ -372,27 +372,7 @@ namespace BannerlordLobbyResilience.Client
                 return;
             }
 
-            LobbyClient gameClient = NetworkMain.GameClient;
-            if (gameClient != null && gameClient.CurrentState != LobbyClient.State.Idle)
-            {
-                ClientSessionGuard.TrySetLobbyClientState(gameClient, LobbyClient.State.Idle);
-            }
-        }
-
-        [HarmonyPostfix]
-        private static void Postfix(LobbyGameState __instance)
-        {
-            if (!ClientSessionGuard.IsProtectedLobbyGameState(__instance)
-                || !ClientSessionGuard.IsSessionTerminationAuthorized)
-            {
-                return;
-            }
-
-            GameStateManager gameStateManager = Game.Current?.GameStateManager;
-            if (gameStateManager?.ActiveState == __instance)
-            {
-                gameStateManager.PopState();
-            }
+            ClientSessionGuard.SyncDisconnectedLobbyState(NetworkMain.GameClient);
         }
     }
 
@@ -407,15 +387,7 @@ namespace BannerlordLobbyResilience.Client
                 return;
             }
 
-            if (ClientSessionGuard.WasLobbyDisconnectedDuringSession)
-            {
-                LobbyClient gameClient = NetworkMain.GameClient;
-                if (gameClient != null && gameClient.CurrentState != LobbyClient.State.Idle)
-                {
-                    ClientSessionGuard.TrySetLobbyClientState(gameClient, LobbyClient.State.Idle);
-                }
-            }
-
+            ClientSessionGuard.SyncDisconnectedLobbyState(NetworkMain.GameClient);
             ClientSessionGuard.ResetLeaveState();
         }
     }
@@ -520,11 +492,10 @@ namespace BannerlordLobbyResilience.Client
     internal static class CleanAndPushStateAuthorityPatch
     {
         [HarmonyPrefix]
-        private static bool Prefix(GameStateManager __instance, GameState gameState)
+        private static bool Prefix(GameStateManager __instance, GameState gameState, int level)
         {
-            bool canRemove = ClientSessionResiliencePatchHelper.CanCleanStates(
-                __instance,
-                gameState?.Level ?? 0);
+            _ = gameState;
+            bool canRemove = ClientSessionResiliencePatchHelper.CanCleanStates(__instance, level);
             if (!canRemove)
             {
                 Debug.Print("[LobbyResilience] Blocked unauthorized game-state replacement.");
