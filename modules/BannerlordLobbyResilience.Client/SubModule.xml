@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Bannerlord Lobby Resilience (Client)" />
+  <Id value="BannerlordLobbyResilience.Client" />
+  <Version value="v1.0.0" />
+  <ModuleCategory value="MultiplayerOptional" />
+  <ModuleType value="Community" />
+  <DependedModules>
+    <DependedModule Id="Bannerlord.Harmony" DependentVersion="v2.3.0" Optional="true" />
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="Multiplayer" DependentVersion="v1.5.7" Optional="false" />
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="BannerlordLobbyResilience.Client" />
+      <DLLName value="BannerlordLobbyResilience.Client.dll" />
+      <SubModuleClassType value="BannerlordLobbyResilience.Client.LobbyResilienceClientSubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+        <Tag key="IsNoRenderModeElement" value="false" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+  <Xmls />
+</Module>

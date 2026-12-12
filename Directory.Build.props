@@ -1,0 +1,33 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+
+    <DefaultLocalTaleWorldsDir>$(MSBuildThisFileDirectory)..\Bannerlord-Mod-Development-Packages\Taleworlds</DefaultLocalTaleWorldsDir>
+    <BannerlordReferenceDir Condition="'$(BannerlordReferenceDir)' == '' and Exists('$(DefaultLocalTaleWorldsDir)')">$(DefaultLocalTaleWorldsDir)</BannerlordReferenceDir>
+    <BannerlordGameDir Condition="'$(BannerlordGameDir)' == '' and '$(BANNERLORD_GAME_DIR)' != ''">$(BANNERLORD_GAME_DIR)</BannerlordGameDir>
+    <BannerlordServerDir Condition="'$(BannerlordServerDir)' == '' and '$(BANNERLORD_SERVER_DIR)' != ''">$(BANNERLORD_SERVER_DIR)</BannerlordServerDir>
+    <BannerlordServerDir Condition="'$(BannerlordServerDir)' == '' and '$(BannerlordGameDir)' != ''">$(BannerlordGameDir)</BannerlordServerDir>
+
+    <TaleWorldsCoreRefDir Condition="'$(BannerlordReferenceDir)' != ''">$(BannerlordReferenceDir)</TaleWorldsCoreRefDir>
+    <TaleWorldsCoreRefDir Condition="'$(TaleWorldsCoreRefDir)' == '' and '$(BannerlordGameDir)' != ''">$(BannerlordGameDir)\bin\Win64_Shipping_Client</TaleWorldsCoreRefDir>
+
+    <TaleWorldsViewRefDir Condition="'$(BannerlordReferenceDir)' != ''">$(BannerlordReferenceDir)</TaleWorldsViewRefDir>
+    <TaleWorldsViewRefDir Condition="'$(TaleWorldsViewRefDir)' == '' and '$(BannerlordGameDir)' != ''">$(BannerlordGameDir)\Modules\Native\bin\Win64_Shipping_Client</TaleWorldsViewRefDir>
+
+    <TaleWorldsMpRefDir Condition="'$(BannerlordReferenceDir)' != ''">$(BannerlordReferenceDir)</TaleWorldsMpRefDir>
+    <TaleWorldsMpRefDir Condition="'$(TaleWorldsMpRefDir)' == '' and '$(BannerlordGameDir)' != ''">$(BannerlordGameDir)\Modules\Multiplayer\bin\Win64_Shipping_Client</TaleWorldsMpRefDir>
+
+    <TaleWorldsServerRefDir Condition="'$(BannerlordReferenceDir)' != ''">$(BannerlordReferenceDir)</TaleWorldsServerRefDir>
+    <TaleWorldsServerRefDir Condition="'$(TaleWorldsServerRefDir)' == '' and '$(BannerlordServerDir)' != ''">$(BannerlordServerDir)\Modules\Multiplayer\bin\Win64_Shipping_Server</TaleWorldsServerRefDir>
+  </PropertyGroup>
+</Project>

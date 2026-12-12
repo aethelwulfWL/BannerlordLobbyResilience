@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Bannerlord Lobby Resilience (Server)" />
+  <Id value="BannerlordLobbyResilience.Server" />
+  <Version value="v1.0.0" />
+  <ModuleCategory value="Server" />
+  <ModuleType value="Community" />
+  <DependedModules>
+    <DependedModule Id="Native" DependentVersion="v1.5.7" Optional="false" />
+    <DependedModule Id="Multiplayer" DependentVersion="v1.5.7" Optional="false" />
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="BannerlordLobbyResilience.Server" />
+      <DLLName value="BannerlordLobbyResilience.Server.dll" />
+      <SubModuleClassType value="BannerlordLobbyResilience.Server.LobbyResilienceServerSubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="custom" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+  <Xmls />
+</Module>
